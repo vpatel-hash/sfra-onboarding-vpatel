@@ -1,0 +1,25 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    </head>
+    <body class="bg-light">
+        <div class="container my-5">
+            <!-- Custom Decorator Header -->
+            <header class="p-3 mb-4 bg-dark text-white rounded text-center">
+                <h3>*** Custom Decorator Layout Header ***</h3>
+            </header>
+
+            <!-- The Child Content Replaces This Tag -->
+            <main class="border border-primary p-4 rounded bg-white">
+                <isreplace/>
+            </main>
+
+            <!-- Custom Decorator Footer -->
+            <footer class="p-3 mt-4 bg-secondary text-white rounded text-center">
+                <small>*** Custom Decorator Layout Footer ***</small>
+            </footer>
+        </div>
+    </body>
+</html>

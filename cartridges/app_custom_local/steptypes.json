@@ -1,0 +1,88 @@
+{
+  "step-types": {
+    "script-module-step": [
+      {
+        "@type-id": "custom.SendOrderGreetings",
+        "@supports-parallel-execution": "false",
+        "@supports-site-context": "true",
+        "@supports-organization-context": "false",
+        "description": "Loops through the last 10 orders and sends greeting emails to customers.",
+        "module": "app_custom_local/cartridge/scripts/steps/sendOrderGreetings.js",
+        "function": "execute",
+        "transactional": "false",
+        "timeout-in-seconds": "300",
+        "parameters": {
+          "parameter": [
+            {
+              "@name": "MaxOrders",
+              "@type": "long",
+              "@required": "true",
+              "description": "Number of latest orders to process",
+              "default-value": "10"
+            },
+            {
+              "@name": "SenderEmail",
+              "@type": "string",
+              "@required": "true",
+              "description": "From email address used for greeting emails",
+              "default-value": "no-reply@example.com"
+            }
+          ]
+        },
+        "status-codes": {
+          "status": [
+            {
+              "@code": "ERROR",
+              "description": "Used when the step failed with an error."
+            },
+            {
+              "@code": "FINISHED",
+              "description": "Used when the step finished successfully."
+            }
+          ]
+        }
+      },
+      {
+        "@type-id": "custom.ExportCustomerEmails",
+        "@supports-parallel-execution": "false",
+        "@supports-site-context": "true",
+        "@supports-organization-context": "false",
+        "description": "Creates a directory in IMPEX and exports registered customer emails to an XML file.",
+        "module": "app_custom_local/cartridge/scripts/steps/exportCustomerEmails.js",
+        "function": "execute",
+        "transactional": "false",
+        "timeout-in-seconds": "300",
+        "parameters": {
+          "parameter": [
+            {
+              "@name": "ExportFolder",
+              "@type": "string",
+              "@required": "true",
+              "description": "Subdirectory inside IMPEX/src/",
+              "default-value": "lab_exports"
+            },
+            {
+              "@name": "FileName",
+              "@type": "string",
+              "@required": "true",
+              "description": "Output XML filename",
+              "default-value": "customer_emails.xml"
+            }
+          ]
+        },
+        "status-codes": {
+          "status": [
+            {
+              "@code": "ERROR",
+              "description": "Used when the step failed with an error."
+            },
+            {
+              "@code": "FINISHED",
+              "description": "Used when the step finished successfully."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

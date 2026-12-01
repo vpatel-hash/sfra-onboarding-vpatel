@@ -1,0 +1,29 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 700px;">
+        <isif condition="${pdict.errorMessage}">
+            <div class="alert alert-warning" role="alert">
+                ${pdict.errorMessage}
+            </div>
+        <iselse/>
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">Variations for: ${pdict.productName} (${pdict.pid})</h4>
+                </div>
+                <div class="card-body">
+                    <isif condition="${pdict.variationNames.length > 0}">
+                        <ul class="list-group list-group-flush">
+                            <isloop items="${pdict.variationNames}" var="variant">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>${variant.name}</span>
+                                    <span class="badge badge-secondary">${variant.id}</span>
+                                </li>
+                            </isloop>
+                        </ul>
+                    <iselse/>
+                        <p class="text-muted mb-0">No variations found for this product.</p>
+                    </isif>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

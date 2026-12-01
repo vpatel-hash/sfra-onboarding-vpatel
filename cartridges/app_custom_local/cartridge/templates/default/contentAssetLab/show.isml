@@ -1,0 +1,14 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5">
+        <isif condition="${pdict.content}">
+            <h1>${pdict.content.name}</h1>
+            <div class="content-asset-wrapper">
+                <isprint value="${pdict.content.body}" encoding="off" />
+            </div>
+        <iselse/>
+            <div class="alert alert-danger">
+                ${pdict.errorMessage}
+            </div>
+        </isif>
+    </div>
+</isdecorate>

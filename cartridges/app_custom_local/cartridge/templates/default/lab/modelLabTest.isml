@@ -1,0 +1,17 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Model Lab Output</title>
+</head>
+<body>
+    <h1>Model Results</h1>
+    <ul>
+        <li><strong>ID:</strong> <isprint value="${pdict.item.getID()}" /></li>
+        <li><strong>Value:</strong> <isprint value="${pdict.item.getValue()}" /></li>
+        <li><strong>Quantity:</strong> <isprint value="${pdict.item.getQuantity()}" /></li>
+        <li><strong>Is Valid:</strong> <isprint value="${pdict.isValid ? 'true' : 'false'}" /></li>
+    </ul>
+</body>
+</html>

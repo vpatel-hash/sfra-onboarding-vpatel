@@ -1,0 +1,18 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 750px;">
+        <isif condition="${pdict.errorMessage}">
+            <div class="alert alert-warning" role="alert">
+                ${pdict.errorMessage}
+            </div>
+        <iselse/>
+            <div class="mb-3 text-muted small">
+                Rendering Content Asset ID: <strong>${pdict.cid}</strong>
+            </div>
+
+            <!-- Render the Content Asset HTML body as DOM elements -->
+            <isif condition="${pdict.content && pdict.content.body}">
+                <isprint value="${pdict.content.body}" encoding="off" />
+            </isif>
+        </isif>
+    </div>
+</isdecorate>

@@ -1,0 +1,41 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 700px;">
+        <isif condition="${pdict.errorMessage}">
+            <div class="alert alert-danger" role="alert">
+                ${pdict.errorMessage}
+            </div>
+        <iselse/>
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">${pdict.product.name}</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Product ID:</strong>
+                            <span>${pdict.product.id}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Standard Price (List):</strong>
+                            <span>${pdict.product.standardPrice}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Sales Price (Active):</strong>
+                            <span>${pdict.product.salesPrice}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Availability Status:</strong>
+                            <span class="badge ${pdict.product.inStock ? 'badge-success' : 'badge-danger'}">
+                                ${pdict.product.availabilityStatus} (ATS: ${pdict.product.ats})
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between bg-light">
+                            <strong>New Pricebook (${pdict.product.customPriceBookID}) Price:</strong>
+                            <span class="font-weight-bold text-primary">${pdict.product.customPriceBookValue}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

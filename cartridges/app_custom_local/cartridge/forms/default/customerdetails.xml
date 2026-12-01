@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+    <field formid="firstname" label="First Name" type="string" mandatory="true"
+           max-length="50" missing-error="First name is required." binding="firstName" />
+    <field formid="lastname" label="Last Name" type="string" mandatory="true"
+           max-length="50" missing-error="Last name is required." binding="lastName" />
+    <action formid="save" valid-form="true" />
+    <field formid="addtopremiumsubscription"
+       label="label.input.premium.subscription"
+       type="boolean"
+       mandatory="false" />
+</form>

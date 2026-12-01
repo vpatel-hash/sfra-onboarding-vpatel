@@ -1,0 +1,44 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5">
+        <h1>Active Promotions for Current User</h1>
+        <p class="text-muted">Total Active Promotions: <strong>${pdict.totalCount}</strong></p>
+
+        <isif condition="${pdict.promotions && pdict.promotions.length > 0}">
+            <div class="row mt-4">
+                <isloop items="${pdict.promotions}" var="promo" status="promdet">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <strong>${promo.name}</strong>
+                                <span class="badge badge-info">${promo.promotionClass}</span>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-1"><strong>Promotion ID:</strong> <code>${promo.id}</code></p>
+                                <p class="mb-2"><strong>Campaign ID:</strong> <code>${promo.campaignID}</code></p>
+
+                                <isif condition="${!empty(promo.calloutMsg)}">
+                                    <div class="alert alert-success py-2">
+                                        <isprint value="${promo.calloutMsg}" encoding="off" />
+                                    </div>
+                                </isif>
+
+                                <isif condition="${!empty(promo.details)}">
+                                    <div class="mt-2">
+                                        <strong>Details:</strong>
+                                        <div>
+                                            <isprint value="${promo.details}" encoding="off" />
+                                        </div>
+                                    </div>
+                                </isif>
+                            </div>
+                        </div>
+                    </div>
+                </isloop>
+            </div>
+        <iselse/>
+            <div class="alert alert-warning mt-3">
+                No active promotions found for the current user. Check that your Campaign and Promotion are enabled in Business Manager.
+            </div>
+        </isif>
+    </div>
+</isdecorate>

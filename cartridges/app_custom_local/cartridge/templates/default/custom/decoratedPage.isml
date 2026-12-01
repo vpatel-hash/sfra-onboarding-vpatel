@@ -1,0 +1,8 @@
+<isdecorate template="common/layout/customLayout">
+    <div class="text-center py-3">
+        <h2 class="text-success">Child Page Content</h2>
+        <p class="lead">
+            This block of markup is passed into <code>common/layout/customLayout</code> and rendered right at the <code>&lt;isreplace/&gt;</code> tag.
+        </p>
+    </div>
+</isdecorate>

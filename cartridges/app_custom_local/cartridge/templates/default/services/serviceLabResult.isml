@@ -1,0 +1,38 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 750px;">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">HTTP Web Service Result</h4>
+                <span class="badge ${pdict.errorMessage ? 'badge-danger' : 'badge-success'}">
+                    Status: ${pdict.status}
+                </span>
+            </div>
+            <div class="card-body">
+                <isif condition="${pdict.errorMessage}">
+                    <div class="alert alert-danger mb-0" role="alert">
+                        ${pdict.errorMessage}
+                    </div>
+                <iselseif condition="${pdict.serviceData}"/>
+                    <ul class="list-group list-group-flush">
+                        <isif condition="${pdict.serviceData.id}">
+                            <li class="list-group-item">
+                                <strong>ID:</strong> ${pdict.serviceData.id}
+                            </li>
+                        </isif>
+                        <isif condition="${pdict.serviceData.title || pdict.serviceData.name}">
+                            <li class="list-group-item">
+                                <strong>Title / Name:</strong> ${pdict.serviceData.title || pdict.serviceData.name}
+                            </li>
+                        </isif>
+                        <isif condition="${pdict.serviceData.body || pdict.serviceData.details}">
+                            <li class="list-group-item">
+                                <strong>Details:</strong>
+                                <p class="mb-0 mt-1 text-muted">${pdict.serviceData.body || pdict.serviceData.details}</p>
+                            </li>
+                        </isif>
+                    </ul>
+                </isif>
+            </div>
+        </div>
+    </div>
+</isdecorate>

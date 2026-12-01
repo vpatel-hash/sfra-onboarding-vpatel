@@ -1,0 +1,20 @@
+<isif condition="${pdict.product}">
+    <div class="card p-3 shadow-sm my-3" style="max-width: 320px;">
+        <!-- Product Image -->
+        <isif condition="${pdict.product.images && pdict.product.images.large && pdict.product.images.large.length > 0}">
+            <img src="${pdict.product.images.large[0].url}" alt="${pdict.product.productName}" class="card-img-top img-fluid mb-3" />
+        <iselseif condition="${pdict.product.images && pdict.product.images.small && pdict.product.images.small.length > 0}">
+            <img src="${pdict.product.images.small[0].url}" alt="${pdict.product.productName}" class="card-img-top img-fluid mb-3" />
+        </isif>
+
+        <!-- Product Name & ID -->
+        <div class="card-body p-0">
+            <h5 class="card-title text-primary">${pdict.product.productName}</h5>
+            <p class="card-text text-muted">Product ID: ${pdict.product.id}</p>
+        </div>
+    </div>
+<iselse/>
+    <div class="alert alert-warning">
+        No product found or no product parameter provided.
+    </div>
+</isif>

@@ -1,0 +1,29 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 650px;">
+        <isif condition="${pdict.errorMessage}">
+            <div class="alert alert-warning" role="alert">
+                ${pdict.errorMessage}
+            </div>
+        <iselse/>
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">Subcategories for: ${pdict.categoryName} (${pdict.cgid})</h4>
+                </div>
+                <div class="card-body">
+                    <isif condition="${pdict.subCategoryIDs.length > 0}">
+                        <ul class="list-group list-group-flush">
+                            <isloop items="${pdict.subCategoryIDs}" var="subCat">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>${subCat.displayName}</span>
+                                    <span class="badge badge-primary">${subCat.id}</span>
+                                </li>
+                            </isloop>
+                        </ul>
+                    <iselse/>
+                        <p class="text-muted mb-0">No online subcategories found.</p>
+                    </isif>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

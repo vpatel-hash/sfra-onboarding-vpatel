@@ -1,0 +1,11 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5">
+        <h2 class="mb-4">Template Inclusion Lab</h2>
+
+        <!-- Part 1: Local Template Include -->
+        <isinclude template="custom/includeTemplate" />
+
+        <!-- Part 2: Dynamic URL Include -->
+        <isinclude url="${URLUtils.url('Custom-IncludeUrl')}" />
+    </div>
+</isdecorate>

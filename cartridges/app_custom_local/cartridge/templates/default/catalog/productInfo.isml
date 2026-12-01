@@ -1,0 +1,30 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 650px;">
+        <h2 class="mb-4">Product Details Lab</h2>
+
+        <isif condition="${pdict.product}">
+            <div class="card shadow-sm p-4">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <strong>Product ID:</strong> ${pdict.pid}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Product Name:</strong> ${pdict.productName}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Primary Category ID:</strong>
+                        <isif condition="${pdict.primaryCategoryId}">
+                            <span class="badge badge-success">${pdict.primaryCategoryId}</span>
+                        <iselse/>
+                            <span class="badge badge-warning">No Primary Category Given</span>
+                        </isif>
+                    </li>
+                </ul>
+            </div>
+        <iselse/>
+            <div class="alert alert-danger">
+                Product with ID <strong>${pdict.pid}</strong> was not found.Really sorry. Please provide a valid <code>pid</code> in the URL.
+            </div>
+        </isif>
+    </div>
+</isdecorate>

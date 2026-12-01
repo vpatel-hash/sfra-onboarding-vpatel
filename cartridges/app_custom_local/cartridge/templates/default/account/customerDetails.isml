@@ -1,0 +1,49 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 600px;">
+        <div class="alert alert-info text-center" role="alert">
+            Hello <isif condition="${!empty(pdict.nickName)}">${pdict.nickName} </isif>${pdict.firstName} !
+        </div>
+
+        <h2 class="mb-4 text-center">Edit Customer Details</h2>
+
+        <isif condition="${pdict.successMsg}">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                ${pdict.successMsg}
+            </div>
+        </isif>
+
+        <div class="card shadow-sm p-4">
+            <form action="${URLUtils.url('CustomerDetails-Save')}" method="POST" <isprint value="${pdict.customerDetailsForm.attributes}" encoding="off" />>
+
+                <!-- First Name -->
+                <div class="form-group required">
+                    <label class="form-control-label" for="firstname">
+                        <isprint value="${pdict.customerDetailsForm.firstname.label}" encoding="htmlcontent" />
+                    </label>
+                    <input type="text"
+                           class="form-control"
+                           id="firstname"
+                           <isprint value="${pdict.customerDetailsForm.firstname.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <!-- Last Name -->
+                <div class="form-group required">
+                    <label class="form-control-label" for="lastname">
+                        <isprint value="${pdict.customerDetailsForm.lastname.label}" encoding="htmlcontent" />
+                    </label>
+                    <input type="text"
+                           class="form-control"
+                           id="lastname"
+                           <isprint value="${pdict.customerDetailsForm.lastname.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <!-- CSRF Token Hidden Input -->
+                <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+                <button type="submit" class="btn btn-primary btn-block mt-4">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</isdecorate>

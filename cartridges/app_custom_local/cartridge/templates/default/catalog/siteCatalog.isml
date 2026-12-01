@@ -1,0 +1,29 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 650px;">
+        <isif condition="${pdict.siteCatalog}">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">Storefront Catalog Details</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Catalog ID:</strong>
+                            <span>${pdict.catalogId}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Catalog Display Name:</strong>
+                            <span class="font-weight-bold text-primary">
+                                ${pdict.siteCatalog.getDisplayName()}
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        <iselse/>
+            <div class="alert alert-warning" role="alert">
+                No storefront catalog is currently assigned to this site.
+            </div>
+        </isif>
+    </div>
+</isdecorate>

@@ -1,0 +1,17 @@
+<isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+    <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+        <isinclude template="checkout/billing/paymentOptions/creditCardContent" />
+    </isif>
+    <isif condition="${paymentOption.ID === 'CUSTOM_LAB_PAY'}">
+        <div class="tab-pane custom-lab-pay-content" id="custom-lab-pay-content" role="tabpanel">
+            <fieldset class="payment-form-fields">
+                <input type="hidden" class="form-control"
+                       name="${pdict.forms.billingForm.paymentMethod.htmlName}"
+                       value="CUSTOM_LAB_PAY" />
+                <div class="alert alert-info mt-3 mb-0">
+                    Pay securely using <strong>${paymentOption.name}</strong>. No card details required for this lab test.
+                </div>
+            </fieldset>
+        </div>
+    </isif>
+</isloop>

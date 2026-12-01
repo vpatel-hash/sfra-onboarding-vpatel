@@ -1,0 +1,11 @@
+<isdecorate template="common/layout/page">
+    <!--- 1. Initialize modules so the custom tag is registered in memory --->
+    <isinclude template="components/modules" />
+
+    <div class="container my-5">
+        <h2 class="mb-4">Custom ISML Module Lab</h2>
+
+        <!--- 2. Call your custom tag and pass the product model from the controller --->
+        <iscustomproduct product="${pdict.product}" />
+    </div>
+</isdecorate>

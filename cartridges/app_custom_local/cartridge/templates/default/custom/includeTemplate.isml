@@ -1,0 +1,9 @@
+<div class="alert alert-info my-3">
+    <h5>Part 1: Template Include (<code>&lt;isinclude template="..."/&gt;</code>)</h5>
+    <p>Inherited <code>testData</code> value from parent: <strong>${pdict.testData}</strong></p>
+</div>
+
+<div class="alert alert-success my-3">
+    <h5>Part 2: URL Include (<code>&lt;isinclude url="..."/&gt;</code>)</h5>
+    <p>Independent <code>testData</code> value from route: <strong>${pdict.testData}</strong></p>
+</div>

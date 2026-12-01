@@ -1,0 +1,24 @@
+{
+    "hooks": [
+        {
+            "name": "app.custom.viewdata.extend",
+            "script": "./cartridge/scripts/hooks/viewDataHook.js"
+        },
+        {
+            "name": "dw.ocapi.shop.product_search.modifyGETResponse",
+            "script": "./cartridge/scripts/hooks/ocapi/productSearchHook.js"
+        },
+        {
+            "name": "dw.ocapi.shop.customer.afterPOST",
+            "script": "./cartridge/scripts/hooks/ocapi/customerAuthHook.js"
+        },
+        {
+            "name": "app.payment.form.processor.custom_lab_processor",
+            "script": "./cartridge/scripts/hooks/payment/processor/custom_lab_form_processor.js"
+        },
+        {
+            "name": "app.payment.processor.custom_lab_processor",
+            "script": "./cartridge/scripts/hooks/payment/processor/custom_lab_processor.js"
+        }
+    ]
+}

@@ -1,0 +1,7 @@
+
+{
+    "name": "app_custom_local",
+    "version": "1.0.0",
+    "hooks": "./hooks.json",
+    "caches": "./caches.json"
+}

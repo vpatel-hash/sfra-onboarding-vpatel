@@ -1,0 +1,20 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 650px;">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h4 class="mb-0">Hooks Lab Output</h4>
+            </div>
+            <div class="card-body">
+                <isif condition="${pdict.updated === true}">
+                    <div class="alert alert-success mb-0" role="alert">
+                        <strong>Hook Executed Successfully:</strong> <code>viewData.updated</code> is <strong>${pdict.updated}</strong>!
+                    </div>
+                <iselse/>
+                    <div class="alert alert-warning mb-0" role="alert">
+                        Hook did not update <code>viewData</code> (<code>updated</code> is ${pdict.updated}).
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </div>
+</isdecorate>

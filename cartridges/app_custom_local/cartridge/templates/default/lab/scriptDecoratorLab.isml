@@ -1,0 +1,25 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5" style="max-width: 650px;">
+        <h2 class="mb-4">Script Decorators Lab</h2>
+
+        <div class="card shadow-sm p-4">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <strong>User IP Address:</strong>
+                    <code>${pdict.customerTracking.ipAddress}</code>
+                </li>
+                <li class="list-group-item">
+                    <strong>Active Locale:</strong>
+                    <span class="badge badge-primary">${pdict.customerTracking.locale}</span>
+                </li>
+                <li class="list-group-item">
+                    <strong>Last Visited Time:</strong>
+                    ${pdict.customerTracking.lastVisitedFormatted}
+                    <small class="text-muted d-block">
+                        (Epoch ms: ${pdict.customerTracking.lastVisitedTimestamp})
+                    </small>
+                </li>
+            </ul>
+        </div>
+    </div>
+</isdecorate>

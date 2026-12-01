@@ -1,0 +1,18 @@
+<isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+    <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+        <isinclude template="checkout/billing/paymentOptions/creditCardTab" />
+    </isif>
+    <isif condition="${paymentOption.ID === 'CUSTOM_LAB_PAY'}">
+        <li class="nav-item" data-method-id="${paymentOption.ID}">
+            <a class="nav-link custom-lab-pay-tab"
+               data-bs-toggle="tab"
+               data-bs-target="#custom-lab-pay-content"
+               href="#custom-lab-pay-content"
+               role="tab"
+               aria-controls="custom-lab-pay-content"
+               aria-selected="false">
+                <span>${paymentOption.name}</span>
+            </a>
+        </li>
+    </isif>
+</isloop>

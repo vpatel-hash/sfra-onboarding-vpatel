@@ -1,0 +1,23 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5">
+        <h2 class="mb-4">Localization Lab: Controller vs Template</h2>
+
+        <!-- Scenario 1: Rendered from Controller -->
+        <div class="card p-3 mb-3 border-primary shadow-sm">
+            <h5 class="text-primary">Scenario 1: Controller Passed Resource</h5>
+            <p class="lead mb-0">${pdict.controllerMsg}</p>
+        </div>
+
+        <!-- Scenario 2: Rendered directly in ISML Template -->
+        <div class="card p-3 mb-4 border-success shadow-sm">
+            <h5 class="text-success">Scenario 2: Template Direct Resource</h5>
+            <p class="lead mb-0">${Resource.msg('home.msg.template', 'customHome', null)}</p>
+        </div>
+
+        <!-- Scenario 3: Global Content Slot -->
+        <div class="card p-3 border-info shadow-sm">
+            <h5 class="text-info mb-3">Content Slot Lab</h5>
+            <isslot id="custom-lab-global-slot" description="Custom Lab Global Slot" context="global" />
+        </div>
+    </div>
+</isdecorate>

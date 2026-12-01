@@ -1,0 +1,21 @@
+<isdecorate template="common/layout/page">
+    <div class="container">
+        <isif condition="${pdict.isUSMember}">
+            <div class="alert alert-primary mt-3" role="alert">
+                <strong>US Storefront Member:</strong> Special US regional offers and shipping benefits are active for your account!
+            </div>
+        </isif>
+        <div class="alert alert-primary mt-3" role="alert">
+            Hello <isif condition="${!empty(pdict.nickName)}">${pdict.nickName} </isif>${pdict.firstName} !
+        </div>
+
+        <isif condition="${pdict.isPremiumSubscriber}">
+            <div class="alert alert-success mt-3" role="alert">
+                <strong>Welcome to Premium Subscription!</strong> Thank you for enrolling in our VIP loyalty program.
+            </div>
+        </isif>
+
+        <!--- Existing SFRA accountDashboard content --->
+        <isinclude template="account/dashboardProfileCards"/>
+    </div>
+</isdecorate>

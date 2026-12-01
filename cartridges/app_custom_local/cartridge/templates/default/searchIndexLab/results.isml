@@ -1,0 +1,30 @@
+<isdecorate template="common/layout/page">
+    <div class="container my-5">
+        <h1>ProductSearchModel Index Lab</h1>
+        <p>
+            <strong>Filter Applied:</strong> <code>labSeason = "${pdict.seasonFilter}"</code> |
+            <strong>Matches Found:</strong> ${pdict.totalCount}
+        </p>
+
+        <isif condition="${pdict.products && pdict.products.length > 0}">
+            <div class="row mt-4">
+                <isloop items="${pdict.products}" var="prod">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">${prod.name}</h5>
+                                <p class="card-text mb-1"><strong>ID:</strong> ${prod.id}</p>
+                                <p class="card-text mb-1"><strong>Brand:</strong> ${prod.brand}</p>
+                                <span class="badge badge-primary">Season: ${prod.labSeason}</span>
+                            </div>
+                        </div>
+                    </div>
+                </isloop>
+            </div>
+        <iselse/>
+            <div class="alert alert-warning mt-3">
+                No indexed products matched <code>labSeason = "${pdict.seasonFilter}"</code>. Verify the products are online and rebuild the Product Search Index.
+            </div>
+        </isif>
+    </div>
+</isdecorate>

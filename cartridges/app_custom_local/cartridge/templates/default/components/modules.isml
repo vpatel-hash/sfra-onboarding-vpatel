@@ -1,0 +1,13 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+
+<!--- Keep base contentasset definition so standard SFRA features still resolve --->
+<ismodule template="components/content/contentAsset"
+    name="contentasset"
+    attribute="aid"
+/>
+
+<!--- Custom Product Module Definition --->
+<ismodule template="components/customProductTag"
+    name="customproduct"
+    attribute="product"
+/>
